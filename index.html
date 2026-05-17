@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video Article Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Video article generator">
+        <aside class="input-panel">
+          <div class="brand-row">
+            <div>
+              <p class="eyebrow">Video Article Studio</p>
+              <h1>YouTube to Article & PDF</h1>
+            </div>
+            <span class="status-pill" id="statusPill">Draft</span>
+          </div>
+
+          <form id="generatorForm" class="generator-form">
+            <label>
+              <span>YouTube URL</span>
+              <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+            </label>
+
+            <label>
+              <span>Article Angle</span>
+              <select id="articleAngle">
+                <option value="insight">Insightful analysis</option>
+                <option value="tutorial">Practical tutorial</option>
+                <option value="brief">Executive brief</option>
+                <option value="story">Narrative recap</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Audience</span>
+              <input id="audience" type="text" value="curious professionals" autocomplete="off">
+            </label>
+
+            <div class="button-row">
+              <button class="primary-button" id="generateButton" type="submit">Fetch Transcript & Summarize</button>
+              <button class="ghost-button" id="sampleButton" type="button">Load Sample</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="preview-panel">
+          <div class="preview-toolbar">
+            <div class="video-card">
+              <img id="thumbnail" alt="" src="">
+              <div>
+                <p id="videoLabel">Awaiting source</p>
+                <strong id="videoIdLabel">No video selected</strong>
+              </div>
+            </div>
+            <div class="export-actions">
+              <button class="icon-button" id="copyButton" type="button" title="Copy article">Copy</button>
+              <button class="icon-button" id="downloadButton" type="button" title="Download Markdown">MD</button>
+              <button class="icon-button" id="printButton" type="button" title="Save as PDF">PDF</button>
+            </div>
+          </div>
+
+          <article id="articlePreview" class="article-preview">
+            <p class="empty-state">Paste a YouTube URL to generate a clean summary.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
